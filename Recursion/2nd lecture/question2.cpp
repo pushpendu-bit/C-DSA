@@ -11,4 +11,6 @@ int main(){
     int n;
     cin >> n;
     fn(1, n);
+
+    return 0;
 }
