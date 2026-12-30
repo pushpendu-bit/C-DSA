@@ -4,25 +4,25 @@
 #include<iostream>
 #include<vector>
 using namespace std;
-bool flag = false;
-void functionSum(int i, vector<int> &arr,int n,int s, int sum, vector<int> &ans){
+bool functionSum(int i, vector<int> &arr,int n,int s, int sum, vector<int> &ans){
     if(i == n){
-        if(s == sum && flag == false){
-            flag = true;
+        if(s == sum){
             for(auto x : ans){
-
                 cout << x << " ";
             }
             cout << endl;
+            return true;
         }
-        return;
+        return false;
     }
     ans.push_back(arr[i]);
     s += arr[i];
-    functionSum(i+1, arr, n, s, sum, ans);
+    if(functionSum(i+1, arr, n, s, sum, ans) == true) return true;
     ans.pop_back();
     s -= arr[i];
-    functionSum(i+1, arr, n, s, sum, ans);
+    if(functionSum(i+1, arr, n, s, sum, ans) == true) return true;
+    
+    return false;
 }
 int main(){
     vector<int> arr = {1,2,1};
